@@ -1,48 +1,49 @@
 ---
 name: game-feel-and-levels
-description: "Greybox prototyping, player controls, camera and game feel, level blockouts, visual/asset parity, trailer capture hygiene and playtest sign-off under zstack's Constitution. Load when building controllers, cameras, feedback juice, level layouts, trailers or visual asset upgrades."
+description: "Greybox prototyping, player controls, camera and game feel, diegetic menus, level blockouts, visual/asset parity, trailer capture hygiene and playtest sign-off under zstack's Constitution. Load when building controllers, cameras, feedback juice, menus, level layouts, trailers or visual asset upgrades."
 ---
 
 # Game feel and levels
 
-Prove playability in greybox before spending time on art, shaders or menus (Article 1, Article 7, Article 8).
+Prove playability in greybox before spending time on art, shaders or polish (Article 1, Article 7, Article 8)—and when building menus, hubs, combat, or worlds, favor **physical, diegetic game craft over robotic web/shortcut patterns**.
 
 ## Greybox-first prototyping
 
-- Start with simple primitive geometry (capsules, boxes, planes), clear semantic color coding (playable floor, hazard, goal, interactable, cover) and a toggleable debug HUD (state, speed, FPS, draw calls, active entities).
-- Defer custom models, complex materials, title screens and audio polish until the core movement/interaction loop is playable and verified (Article 1, Article 7).
+- Start with primitive geometry, semantic color coding (floor, hazard, goal, interactable, cover), and a toggleable debug HUD (kept strictly out of player-facing menus).
+- Defer custom models, complex materials, title dioramas, and audio polish until core movement and interaction are verified (Article 1, Article 7).
 
-## Controls, camera & feel primitives
+## Controls, camera, diegetic UX & feel primitives
 
-Apply only the primitives that fit the genre, driven by external tuning data (Article 3, Article 8):
+Apply genre-fitting primitives driven by external tuning data (Article 3, Article 8):
 
-- **Responsiveness & Frame Anatomy:** Input buffering (`70–160ms`, cleared on interruption), coyote time (`80–130ms`), distinct accel/decel & deadzone curves, explicit **Wind-up -> Active -> Recovery** frame splits (hitboxes active ONLY during Active with per-swing hit tracking), deliberate **Cancel Frames**, and **Forgiving Hitboxes** closely matching visible art.
-- **Impact Feedback ("juice"):** Recognizable **Enemy Telegraphs** (distinct cue per timing + punish window), **Anticipation & Follow-Through** (never snap straight to idle), **Hitstop** (`2–5` frames on confirmed contact; keep HUD alive), non-stacking **Impact Flash** (`1–3` frames), cosmetic-only **Squash & Stretch** (never deform collision boxes), **Hit Sparks** at exact contact point (not target center), **Attack Trails** matching actual hitbox arcs, **Knockback** / **Hitstun** without light-hit combo breaks or infinite stun-locks, **Combo Escalation**, tight **Perfect Parry**, rare **Finisher Slow Motion**, and **Layered Hit Audio** (whoosh on swing -> contact transient only on hit -> low accent on heavies).
-- **Camera discipline:** Smooth damped follow/lookahead, **Directional Camera Kick** (local spring impulse along strike vector, decoupled from aim/collision), clamped damped **Screen Shake** (`0` under `reduceMotion`), occlusion clamping, split-screen safe framing, and instant snap on teleport/respawn.
+- **Diegetic-First Menus & `1u` Scaling:** Climb the **Diegesis Ladder**—*(1)* in-world title dioramas & camera-gliding stations, *(2)* `3–4` beat creators with **frustum offset**, fill/rim light, **0-frame HUD cut**, and animated poses (no T/A-poses or web forms), *(3)* tactile artifacts + **3D dialogue portraits**, *(4)* sculpted 9-slice plates last. Author UI in **`1u` units** (`1280x720`) with **per-pane `--u`**, `.pane.in-battle > .hud`, matchup chips, and `P1 <-> P2` pause owner pills. Ban SaaS modals, search bars on small (`<= 12`) rosters, spreadsheets, `[x]` chrome, leaked `TRIS`/`TAG_ID`, and 2P pane hijacks.
+- **Responsiveness, Stride Sync & Frame Anatomy:** Input buffering (`70–160ms`), coyote time (`80–130ms`), radial deadzone (`1.45` + stale-button latch), **stride-matched locomotion (`zero ice-skating`)**, terrain mounts, explicit **Wind-up -> Active -> Recovery** (spatial arcs active ONLY during Active with dedup), anti-mash stamina, varied combos, contextual sidearms, and clear skill cooldowns.
+- **Impact Feedback ("juice"):** **Pose-first Telegraphs** (body/weapon wind-ups + audio—no red-circle crutches), **Anticipation & Follow-Through**, **Hitstop** (`2–5f`; HUD live), non-stacking **Impact Flash** (`1–3f`) with **`faceProtect`/`eyeOval`/emblem masks** (identity early-out), **Squash & Stretch**, **Hit Sparks**, hitbox-matched **Attack Trails**, **Knockback/Hitstun**, **Perfect Parry/Dodge**, rare **Finisher Slow-Mo**, **100% world/battle freeze behind blocking dialogue**, and **Layered Audio**.
+- **Camera discipline:** `dt`-damped follow/lookahead, **camera-relative movement/dash**, **Directional Kick**, clamped **Screen Shake** (`0` under `reduceMotion`), occlusion pullback + **LOS grass flattening**, **deterministic follow recovery** on station exit, per-pane 2P/4P split-screen (`+8–10 deg` FOV, single-pane `(pw, ph)` RTs), and instant respawn snap.
 
 > **Progressive discovery (open ONLY the playbook matching the active task):**
-> - Melee/action combat, combos, hitstop, parries, or telegraphs -> [Combat Feel Field Notes](references/combat-feel-field-notes.md)
-> - Movement, jumping, slopes, gamepad deadzones, or camera follow/occlusion -> [Camera, Movement & 3Cs Field Notes](references/camera-and-3cs-field-notes.md)
-> - Level blockouts, Kishotenketsu pacing, Combat Chess, Attack Tokens, or bosses -> [Level & Encounter Field Notes](references/level-and-encounter-field-notes.md)
-> - Sculpted 9-slice UI, 200ms hierarchy, drain ghosting, or 2x control-zoom QA -> [Game UI & Polish Field Notes](references/game-ui-and-polish-field-notes.md)
-> - 3D topology, MikkTSpace/OpenGL-vs-DirectX normals, ORM packing, rigging/skinning, LODs, or **Tripo Studio MCP / Blender tweaks** -> [3D Modeling & Rigging Field Notes](references/3d-modeling-and-rigging-field-notes.md)
+> - Melee/ranged action combat, anti-mash combos, pose-first telegraphs, hitstop, or parries -> [Combat Feel Field Notes](references/combat-feel-field-notes.md)
+> - Movement, stride sync (anti-ice-skating), slopes, gamepad deadzones, or camera/split-screen follow -> [Camera, Movement & 3Cs Field Notes](references/camera-and-3cs-field-notes.md)
+> - **Environments-as-Code First**, level blockouts, Kishotenketsu, Combat Chess, Attack Tokens, or bosses -> [Level & Encounter Field Notes](references/level-and-encounter-field-notes.md)
+> - Diegetic menus/stations, staged creators, anti-SaaS UX, sculpted 9-slice, per-pane 2P, or 2x control-zoom QA -> [Game UI & Polish Field Notes](references/game-ui-and-polish-field-notes.md)
+> - 3D topology, MikkTSpace/ORM, procedural foliage/rocks/`Kit` landmarks, `meshopt` GLB diet, post-mixer bones, or **hero-only Tripo Studio MCP / Blender** -> [3D Modeling & Rigging Field Notes](references/3d-modeling-and-rigging-field-notes.md)
 > - 2D sprite gen, uniform PPU/anti-mixels, hue shifting, smear frames, POT atlases/extrusion, Point vs. PMA, or HD-2D -> [2D Sprite & Atlas Field Notes](references/2d-sprite-and-atlas-field-notes.md)
+> - Drop-in `Kit`, `Scatter`, toroidal grass, `tube`/`card` tree & `animstrip` code templates -> [Environments-as-Code Templates](references/environments-as-code-templates.md)
 
-## Level blockout & spatial checks
+## Environments-as-Code first, level blockout & spatial checks
 
-- Define explicit **world scale metrics** in `docs/zstack/knowledge.md` (player height/radius, max jump height/distance, corridor/doorway width, sightline range) so every obstacle matches character physics (Article 3).
-- Verify spatial invariants automatically where cheap (Article 6): valid spawn clearance, reachability from start to objective, no out-of-bounds holes or soft-lock pits, clean collision layers, and reset/retry recovery (Article 4).
+- **Environments-as-Code First (Primary World Strategy):** Author 80–90% of playable worlds in deterministic seeded code (`< 1s` build, unified look, automatic LODs) rather than external environment packs: bind terrain, grass, trees, rocks, water, sky, landmarks, and actors to one **shared world uniform/data-texture bus** (`uTime`/`uWind`/`uWet`/`uNight`/sun/`uHeight`/`uSplat`/`uBiome`/`uTLight`), derive minimaps directly from `getHeight`/`splat`/`biome`, grade `CatmullRom` trails (`<= maxGrade`) with auto-bridges/causeways, pair procedural sky keyframes + live IBL + **texel-snapped directional shadows** with `uHeight`-depth water (throttled oblique reflections) and zero-CPU `mod(p - cameraPosition, BOX)` 3D weather volumes.
+- Define **world scale metrics** in `docs/zstack/knowledge.md` (height/radius, jump/dash reach, doorway width, sightlines; Article 3). Treat retro/stylized eras as art direction, not dead worlds: combine **toroidal GPU grass** (shared `grassColor`), **crown-blended leaf-card trees** (mip alpha boost + `< 4m` camera dither), **plane-sliced triplanar rocks**, edge-stitched 360-deg eroded backdrops, and **`Kit`-merged architecture** (analytic `groundAt` decks), verified by **triangle spot solvers** and **grid flood-fill reachability/slope checks** plus clean save upgrades (Article 4, Article 6).
 
-## Visual asset parity, AI asset levers & trailer hygiene
+## Visual asset parity, hero-only AI 3D levers & trailer hygiene
 
-- **Upstream reference first (Article 5, Article 10):** Before overhauling existing 3D models, sprites, outfits or shaders, inspect `DECISIONS.md` and upstream references first so fixes preserve intended shading, normals and proportions instead of drifting.
-- **Pilot before batch generation (Article 1, Article 8):** Produce and visually inspect **1 pilot asset + contact sheet** before batching dozens of assets, followed by an automated full-roster orientation, scale and bounds sweep (catching backwards rigs, floating meshes or clipped silhouettes).
-- **Post-greybox Tripo Studio MCP, Blender tweaks & ElevenLabs levers:** Only after greybox locks 3Cs and scale—and with explicit cost/credit confirmation—use **Tripo Studio MCP (`tripo` / `tripo-studio-mcp`)** for 3D generation and AI edits (concept image + `t_pose` -> upload grant -> 1-pilot `tripo_image_to_model`/`tripo_multiview_to_model`, `tripo_texture_model`, `tripo_smart_low_poly_model`, `tripo_segment_model`/`tripo_complete_model`, `tripo_rig_model`/`tripo_retarget_model`, `tripo_export_model` GLB/FBX -> `tripo_get_model_export`; Studio Web UI fallback only if MCP is unavailable) and/or **Blender MCP (`blender`)** for direct mesh, proportion, pivot, UV, material, normal, LOD, and rig tweaks—use whichever fits best (Tripo edits/regens when credits are available, or Blender for precise local adjustments), plus **ElevenLabs** for layered SFX (Text-to-SFX, 3–4 round-robin takes, `-14` to `-16 LUFS`) and voiced barks/announcer lines (TTS / Voice Design, 1-pilot voice check, sidechain ducking, procedural WebAudio fallback when unconnected).
-- **Re-runnable trailer & showcase video pipelines (Article 4, Article 9):** Script multi-beat capture and assembly so trailers regenerate cleanly after art updates; generate a beat contact-sheet PNG to inspect every cut, verify codec/frame rate and stereo audio loudness, and copy final `.mp4` and poster frames outside Git into the artifact directory.
+- **Upstream reference & pilot-before-batch (Article 1, 5, 8, 10):** Inspect `DECISIONS.md` first; visually verify **1 pilot asset + contact sheet** before batching, then run automated orientation/scale/bounds sweeps. Prune rigged clips to shared role names, strip forward hip root-motion when gameplay drives speed, and lock release frames via **joint-velocity release strips** (`120`-frame sample + `10`-frame PNG).
+- **Hero-Only Post-Greybox Tripo Studio MCP, Blender & ElevenLabs:** Never burn credits on generic trees, grass, rocks, or repetitive environment clutter—build those via **Environments-as-Code**. Only after greybox locks 3Cs/scale (with cost/credit confirmation), reserve **Tripo Studio MCP (`tripo` / `tripo-studio-mcp`)** (concept `t_pose` -> upload grant -> 1-pilot `tripo_image_to_model`/`tripo_multiview_to_model`, `tripo_texture_model`, `tripo_smart_low_poly_model`, `tripo_segment_model`/`tripo_complete_model`, `tripo_rig_model`/`tripo_retarget_model`, `tripo_export_model` GLB/FBX; Web fallback) and **Blender MCP (`blender`)** tweaks **strictly for organic rigged hero characters, creatures, mounts, and rare signature sculptures**, plus **ElevenLabs** for layered SFX (3–4 round-robin, `-14` to `-16 LUFS`) and voiced barks (1-pilot, ducking, WebAudio fallback).
+- **Re-runnable trailer & showcase pipelines (Article 4, Article 9):** Script deterministic **virtual-clock (`1/30s`)** multi-beat capture and assembly with a beat contact-sheet PNG, codec/FPS/LUFS check, and outside-Git `.mp4` copies.
 
 ## Machine proof vs. human playtest sign-off (Article 6, Article 10)
 
 Never claim a mechanic "feels great" or "is fun" from code or screenshots alone:
 
-- **Prove automatically:** Build compiles, zero runtime/shader errors, deterministic scenario passes, frame/draw-call budget holds, and before/after rendered screenshots or gameplay videos match the intended layout and visual cues.
-- **Hand off explicitly under `## Playtest & feel check`:** List 2–4 concrete, testable questions for the human designer (for example: *"Does jump apex height feel snappy at `jumpVelocity = 9.5`?"*, *"Is camera damping comfortable during rapid turns?"*, *"Are hazard telegraphs readable before impact?"*) along with the exact tuning file/keys to tweak.
+- **Prove automatically:** Clean build, zero runtime/shader errors, deterministic scenario & transition passes, frame/draw-call budget holds, and before/after shots/captures match layout and animation cues.
+- **Hand off explicitly under `## Playtest & feel check`:** List 2–4 concrete, testable questions for the human designer with exact tuning file/keys.

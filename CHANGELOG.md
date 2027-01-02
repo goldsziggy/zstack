@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.1.0 - 2027-01-02
+
+- **Environments-as-Code First World-Building Strategy (Three.js, Godot, Unity & Unreal):**
+  - Codifies the 8-layer deterministic seeded world architecture (`< 1s` build, unified look, automatic LODs) across `game-feel-and-levels`, `level-and-encounter-field-notes.md` (expanded to 22 techniques), all four engine adapters (`engine-threejs`, `engine-godot`, `engine-unity`, `engine-unreal`), `sop-vertical-slice`, and the `/gamestudio` bench: shared world uniform/data-texture bus (`uTime`/`uWind`/`uWet`/`uNight`/sun/`uHeight`/`uSplat`/`uBiome`/`uTLight`), multi-biome analytical heightfields + slope-aligned erosion + code-derived minimaps, spline-graded trails & auto-bridges/causeways, procedural sky keyframes + texel-snapped directional shadows + live IBL, heightfield-depth water + throttled oblique reflections + camera-wrapped 3D GPU weather/flocks, and a strict hero-only Tripo Studio / Blender 3D asset boundary.
+  - Adds Tier-2 progressive reference playbook `plugins/game-director/skills/game-feel-and-levels/references/environments-as-code-templates.md` (**10** progressive craft playbooks total, synced across Copilot, Antigravity, `grok/`, and `grok-bots/`), providing drop-in `U`/`patch()`, `Kit`, toroidal GPU grass, `GB`/`tube`/`blob`/`card` foliage, plane-sliced triplanar rock/`Scatter`, and `120`-sample `animstrip` reference templates.
+- **Procedural 3D Foliage, Material-Bucketed `Kit` Architecture & `Meshopt` GLB Runtime Pipeline:**
+  - Codifies toroidal GPU grass sharing the terrain shader's `grassColor()` function, `tube()`+`blob()`+crown-spherized `card()` trees with RNG-coherent `LITE` LODs, derivative mip-alpha coverage boost (`1 + mip * 0.28`), `< 4m` interleaved-gradient camera-proximity dither, wind-synced `customDepthMaterial`, plane-sliced triplanar rocks, dual-camera movement-gated `Scatter`, `Kit` landmark merging + analytic `groundAt(x, z)` walkable decks, `idle`-pose `Box3` bounds, `fitSaddle` mount fitting, post-mixer `aimBone`/`rotateBoneWorld` layering, offscreen `probeGpu()` quality tiering, and `120`-sample `animstrip` release-frame contact-sheet verification.
+- **Diegetic-First Anti-SaaS UX, `1u` Viewport/Per-Pane `--u` Scaling & Split-Screen Co-Op Polish:**
+  - Codifies the Diegesis Ladder, camera-choreographed frustum-offset 3D creators with 0-frame HUD cuts, `faceProtect`/`eyeOval`/emblem shader masks with 100% default-palette identity early-out, `.pane.in-battle > .hud` per-pane scoping, `P1 <-> P2` pause owner pills, single-pane `(pw, ph)` post-FX RenderTarget budgeting, inline move-card matchup chips, brand glyph auto-detection + dual-pad radar, and state-transition/anti-robotic checks in `sop-playtest` and `scripts/lib/gamestudio-graders.mjs`.
+- **Action-RPG Combat Math, Multi-Phase Boss Contracts & Automated Verification Levers:**
+  - Codifies `baseMaxHp` scaling invariance, softened matchup curves, commander stagger vs. `~0.3x` companion chip, Perfect-Dodge single-move counter windows, `expose()` + `goal()`/`danger(x,z)` boss hooks, World Host vs. Portable Profiles, asymmetric spatial Rally Join + contested-claim refunds, trade-lock-free campaign progression, hub supply floors, wandering leader+follower packs, `?jump=<id>` deep-links, `1/30s` virtual-clock `seek(t)` capture, triangle spot solvers, flood-fill reachability verifiers, and A* campaign bots.
+- **Verification (`v3.1.0`):**
+  - `npm run sync:antigravity`, `npm run sync:grok`, `npm run validate`, `npm test`, `npm run check:custom -- examples/custom`, `npm run eval:gamestudio -- --mode offline`, `npm run release:check`, and `npm run package` (7 deterministic ZIPs + `.sha256`).
+
 ## 3.0.0 - 2027-01-01
 
 - **World-Class Copilot (`gemini-4-neon` `low` + `gpt-6-luna` `high` scout) Skill & SOP Upgrades (21/21 = `204/204`, 100%):**

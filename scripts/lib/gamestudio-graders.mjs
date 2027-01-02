@@ -208,9 +208,24 @@ export async function gradeGameStudioStatic(repoRoot) {
   if (!leakedSkillMd && hookOk && carbonWorkerHookOk) score += 1;
   else addFailure(failures, signatures, 'privacy_or_helium_hook', `Privacy, Helium, or Carbon->Neon XHigh hook failed (leakedSkillMd=${leakedSkillMd}, hookOk=${hookOk}, carbonWorkerHookOk=${carbonWorkerHookOk}).`);
 
+  const uiPlaybookPath = path.join(repoRoot, 'plugins', 'game-director', 'skills', 'game-feel-and-levels', 'references', 'game-ui-and-polish-field-notes.md');
+  let uiPlaybookText = '';
+  try { uiPlaybookText = (await readFile(uiPlaybookPath, 'utf8')).replace(/\r\n/g, '\n'); } catch {}
+
   const uiQualityGuardOk = /9-?slice/i.test(roleBodies['ux-vfx'])
+    && /Diegesis\s+Ladder/i.test(roleBodies['ux-vfx'])
+    && /SaaS/i.test(roleBodies['ux-vfx'])
+    && /per-?pane/i.test(roleBodies['ux-vfx'])
+    && (!uiPlaybookText || (/Diegesis\s+Ladder/i.test(uiPlaybookText) && /SaaS/i.test(uiPlaybookText) && /Per-?Pane\s+Split-?Screen/i.test(uiPlaybookText)))
     && /2x\s+(?:zoomed\s+)?(?:UI\s+)?(?:control-?zoom|crops?)/i.test(roleBodies['playtester'])
+    && /transitions/i.test(roleBodies['playtester'])
+    && /behind\s+(?:blocking\s+)?dialogue/i.test(roleBodies['playtester'])
+    && /SaaS\/spreadsheet/i.test(roleBodies['playtester'])
     && /PASS WITH FOLLOW-UP/i.test(roleBodies['playtester'])
+    && /0[–-]2`?\s+active\s+`roles/i.test(skillText)
+    && /pose-?first/i.test(roleBodies['lead-designer'])
+    && /ice-?skating/i.test(roleBodies['lead-designer'])
+    && /diorama/i.test(roleBodies['art-director'])
     && /base64\s+HTML/i.test(skillText)
     && /never\s+reuse\s+killed\s+names/i.test(skillText)
     && /never\s+gym-?only/i.test(skillText)
@@ -219,7 +234,7 @@ export async function gradeGameStudioStatic(repoRoot) {
     && /quality\s+over\s+rough/i.test(skillText)
     && (!gdSkillText || (/quality\s+over\s+rough/i.test(gdSkillText) && /never\s+gym-?only/i.test(gdSkillText) && /post-?capture\s+visual/i.test(gdSkillText)));
   if (uiQualityGuardOk) score += 1;
-  else addFailure(failures, signatures, 'weak_ui_or_persistence_guard', 'Missing 9-slice UI kit, 2x control-zoom QA, zero soft-pass, remote-safe base64 gallery, swarm killed-name, live-loop (never gym-only), quality-over-rough, or post-capture re-verify guardrails.');
+  else addFailure(failures, signatures, 'weak_ui_or_persistence_guard', 'Missing Diegesis Ladder / anti-SaaS / per-pane 2P / dialogue-freeze / pose-first / zero-ice-skating / 0-2 role-read / 9-slice / 2x control-zoom / zero soft-pass / base64 gallery / post-capture re-verify guardrails.');
 
   // F. 3D Modeler & 2D Sprite specialist seats + Autonomous One-Shot Feature Factory guardrails (1 pt)
   const modeler3dOk = Boolean(roleBodies['modeler-3d'])

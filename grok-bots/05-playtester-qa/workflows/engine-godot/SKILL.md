@@ -16,6 +16,13 @@ Take advantage of Godot's human-readable `.gd`, `.tscn` and `.tres` formats whil
 - **Loop & cleanup hygiene:** Put physics movement and collision logic in `_physics_process(delta)` (never `_process`), clamp `delta` where appropriate, guard freed nodes with `is_instance_valid(...)`, and disconnect dynamic signals or `queue_free()` cleanly on scene reset.
 - **Skip cache directories:** Ignore `.godot/`, `.import/` and `.mono/` (`repomap.mjs` excludes these automatically).
 
+## Environments-as-Code first
+
+- **Seeded procedural geometry (`SurfaceTool` / `ArrayMesh`):** Build 80–90% of worlds in deterministic GDScript/C# code rather than external prop packs—analytical multi-biome heightfields with erosion gullies, edge-stitched 360-deg backdrop rings + chunk LOD skirts, spline-graded trails + automatic bridges/causeways, plane-sliced triplanar rocks, procedural `tube`+`blob`+crown-`card` trees, and material-bucketed `Kit` architecture (world-scale UVs, static collision shapes, analytic `groundAt` walkable decks). Render the UI minimap `Image`/`ImageTexture` directly from the exact same `get_height`/`splat`/`biome` functions for 100% map-to-world parity (Article 1, Article 3).
+- **Shared world bus & instanced scatter (`MultiMeshInstance3D` + `global uniform`):** Bake height/splat/biome/terrain-light channels into `ImageTexture`s (`FORMAT_RF`/`FORMAT_RGBA8`) and drive terrain, toroidal/ring grass, foliage, rocks, water, sky, and landmarks from one `global uniform` bus in `.gdshader` (`u_time`, `u_wind`, `u_wet`, `u_night`, sun/ambient) paired with `MultiMeshInstance3D` scatter (Article 5).
+- **Procedural sky/IBL, texel-snapped shadows, depth water & camera-wrapped weather:** Interpolate procedural `Sky` shader keyframes + periodic `WorldEnvironment` IBL updates, snap directional shadow bounds (`DirectionalLight3D`) to light-space texel increments, compute `depth = -height` water absorption/shore foam with throttled planar reflection viewports, and drive rain/snow/embers/petals/fireflies via camera-wrapped `GPUParticles3D` or `mod(p - cam, BOX)` GPU shaders.
+- **Hero-only external `.glb` boundary:** Reserve external `.glb`/`.gltf` imports (e.g., Tripo Studio / Blender) **strictly for organic rigged hero characters, creatures, mounts, and rare signature sculptures**—never generic trees, grass, rocks, or modular prop clutter.
+
 ## Verification & proof loop (Article 6)
 
 - Check available tooling before running commands:

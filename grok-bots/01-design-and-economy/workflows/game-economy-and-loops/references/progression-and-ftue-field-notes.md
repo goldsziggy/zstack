@@ -1,4 +1,4 @@
-# Progression, Loot Psychology & Silent FTUE Field Notes (15 Techniques)
+# Progression, Loot Psychology & Silent FTUE Field Notes (18 Techniques)
 
 Progressive-disclosure reference for `game-economy-and-loops` and `/gamestudio` (`economy-designer`, `lead-designer`, `narrative-designer`). Open **only** when designing onboarding/FTUE, upgrade trees, roguelite drafts, loot tables, currency economies, or meta-progression retention loops. Prove every claim with a deterministic **1,000-seed cohort simulation** importing the real formulas (Article 6, Article 9).
 
@@ -30,11 +30,20 @@ Progressive-disclosure reference for `game-economy-and-loops` and `/gamestudio` 
 | 12 | **Micro / Meso / Macro Alignment** | Tie **Micro** (`5–30 s` combat verb) -> **Meso** (`3–15 m` room/run draft payoff) -> **Macro** (multi-run mastery unlocks) so every defeated run still yields tangible forward discovery. | Disconnected meta-currencies that feel unrelated to moment-to-moment gameplay. |
 | 13 | **Transparent Fair Relief** | Keep difficulty curves honest; if using subtle dynamic relief (slightly kinder health-orb spawn at critical HP or guaranteed shop heal after a streak), clamp bounds tightly and never fudge displayed dice/odds. | Secretly rigging hit chances or enemy HP in ways players notice as cheap manipulation. |
 | 14 | **Respect Player Time** | Clamp late-game XP/cost curves against exponential grind walls, save cleanly between rooms/checkpoints, and allow quick respec/experimentation so players test bold builds freely. | Punishing build experimentation with irreversible lockouts or multi-hour farm walls. |
-| 15 | **1,000-Seed Cohort Simulation** | Run a deterministic seeded script over `1,000+` runs across **4 cohorts** (new, average, skilled, unlucky `p5`) using the **real game formulas**, asserting zero soft-locks, bounded faucet/sink ratio, balanced TTK, and bounded max dry streaks. | Balancing numbers by intuition or testing only a single lucky playthrough. |
+| 15 | **1,000-Seed Multi-Bracket & Conservation Sim** | Run a deterministic seeded script over `1,000+` runs across **4 cohorts** (new, average, skilled, unlucky `p5`) using the **real game formulas**, asserting zero soft-locks, bounded faucet/sink ratios, bounded dry streaks, multi-bracket TTK parity (`1v1`, `2v1`, `2v2`, `2vPack`, `1P vs 2P Boss`), `> 65%` 2v2 aggro split, and `100%` resource conservation (`0` duplicate claims) under simultaneous contested actions. | Balancing numbers by intuition, testing only 1v1 solo fights, or shipping co-op claim races that burn consumables or duplicate captures. |
+
+## 4. Campaign Pacing, Co-Op Supply Parity & Tactical Odds
+
+| # | Technique | How to Build It | Common Mistake to Prevent |
+| --- | --- | --- | --- |
+| 16 | **Campaign-Compressed & Trade-Lock-Free Progression** | Eliminate external trade or online-only walls so every evolution or tier line completes inside a single-player or couch-co-op campaign; pull late unlocks forward so final forms see real Act 2–3 play, and normalize XP tables in single-victory units. | Locking iconic final tiers behind external trades or level thresholds reached only after the final boss. |
+| 17 | **Co-Op Hub Supply Floors & Guest Drop Parity** | Enforce guaranteed minimum capture, ammo, and healing supply floors for **both** host and visiting profiles at every camp or healer hub, award `~85%` guest drop share, and grant shared codex/bestiary unlocks plus assist XP so drop-in partners scale cleanly. | Letting guest co-op profiles run dry on consumables or fall levels behind because only the host receives world pickups and codex unlocks. |
+| 18 | **Stealth/Skill-to-Odds Coupling & Near-Miss Escalation** | Couple stealth, cover grass, backstrike, and stagger setup directly to `~2x` capture, crit, or loot odds so positioning pays off mechanically; stage `0–3` wobble/reveal near-miss telegraphs with breakout rebound courtesy. | Making stealth purely cosmetic or resolving rare captures/drops as opaque pass/fail rolls with punishing breakout locks. |
 
 ## Quick Progression & FTUE Audit Checklist
 
 - [ ] Core verb playable within seconds; onboarding uses safe-room Rule of Three instead of modal walls.
 - [ ] Drop weights normalize to `1.0`, hard pity caps dry streaks, and zero soft-lock bankruptcy states exist.
-- [ ] Upgrades/weapons create real synergies with zero strictly-dominant picks (verified by 1,000-seed sim).
+- [ ] Every tier/evolution line completes inside the campaign with zero external trade locks; co-op hubs enforce supply floors for host and guest (`~85%` drop share + shared codex/assist XP) and stealth/skill setup lifts odds (`~2x`) with `0–3` near-miss telegraphs.
+- [ ] Upgrades/weapons create real synergies with zero strictly-dominant picks, multi-bracket TTK (`1v1`, `2v1`, `2v2`, `2vPack`, `1P vs 2P Boss`) stays balanced with `> 65%` 2v2 aggro split, and contested actions conserve `100%` of resources (`0` duplicate claims) in a 1,000-seed sim.
 - [ ] Death recap shows clear failure attribution beside an instant `< 1.5 s` Retry path.

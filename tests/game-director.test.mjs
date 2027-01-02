@@ -93,6 +93,7 @@ test('game-director companion plugin ships 1 agent, 26 skills (10 synced core + 
     ['game-feel-and-levels', 'game-ui-and-polish-field-notes.md'],
     ['game-feel-and-levels', '3d-modeling-and-rigging-field-notes.md'],
     ['game-feel-and-levels', '2d-sprite-and-atlas-field-notes.md'],
+    ['game-feel-and-levels', 'environments-as-code-templates.md'],
     ['game-design', 'storytelling-laws.md'],
     ['game-economy-and-loops', 'progression-and-ftue-field-notes.md'],
     ['game-architecture', 'game-systems-and-ai-patterns.md'],
@@ -214,4 +215,148 @@ test('game-director packaging is deterministic and keeps ziggy standalone ZIP se
   await createZip(gdStage, zipA, 'game-director');
   await createZip(gdStage, zipB, 'game-director');
   assert.deepEqual(await readFile(zipA), await readFile(zipB), 'game-director ZIP is deterministic');
+});
+
+test('gamestudio and game-feel-and-levels enforce diegetic-first menus, anti-SaaS/robotic guardrails, state-transition QA and lean 0-2 coordinator role reads', async () => {
+  const gsSkill = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/SKILL.md`);
+  const uxRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/ux-vfx.md`);
+  const qaRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/playtester.md`);
+  const leadRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/lead-designer.md`);
+  const artRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/art-director.md`);
+  const uiNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/game-ui-and-polish-field-notes.md`);
+  const combatNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/combat-feel-field-notes.md`);
+  const camNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/camera-and-3cs-field-notes.md`);
+  const playtestSop = await read(`${GAME_DIRECTOR_DIR}/skills/sop-playtest/SKILL.md`);
+
+  assert.match(gsSkill, /0[–-]2`?\s+active\s+`roles/, 'Coordinator limits direct role reads to 0-2');
+  assert.match(uxRole, /Diegesis\s+Ladder/i, 'ux-vfx enforces Diegesis Ladder');
+  assert.match(uxRole, /SaaS/i, 'ux-vfx bans SaaS web forms/spreadsheets');
+  assert.match(uxRole, /TRIS:/, 'ux-vfx bans leaked dev telemetry');
+  assert.match(qaRole, /transitions/i, 'playtester audits live interactive transitions');
+  assert.match(qaRole, /behind\s+dialogue/i, 'playtester auto-fails battles running behind blocking dialogue');
+  assert.match(leadRole, /pose-?first/i, 'lead-designer requires pose-first telegraphs over red-circle crutches');
+  assert.match(artRole, /diorama/i, 'art-director requires living dioramas over void mannequins');
+  assert.match(uiNotes, /Per-?Pane\s+Split-?Screen/i, 'UI field notes enforce per-pane split-screen menu ownership');
+  assert.match(combatNotes, /Anti-?Mash\s+Cadence/i, 'Combat field notes enforce anti-mash cadence/commitment');
+  assert.match(camNotes, /Zero\s+Ice-?Skating/i, '3Cs field notes enforce stride-matched locomotion');
+  assert.match(playtestSop, /SaaS\/spreadsheet/i, 'sop-playtest triages robotic SaaS/spreadsheet modals');
+});
+
+test('game-design, game-feel-and-levels, game-architecture, engine-threejs and gamestudio codify open-world RPG & split-screen UI/UX paradigms', async () => {
+  const gameDesign = await read(`${GAME_DIRECTOR_DIR}/skills/game-design/SKILL.md`);
+  const economy = await read(`${GAME_DIRECTOR_DIR}/skills/game-economy-and-loops/SKILL.md`);
+  const archPatterns = await read(`${GAME_DIRECTOR_DIR}/skills/game-architecture/references/game-systems-and-ai-patterns.md`);
+  const threejs = await read(`${GAME_DIRECTOR_DIR}/skills/engine-threejs/SKILL.md`);
+  const uiNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/game-ui-and-polish-field-notes.md`);
+  const combatNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/combat-feel-field-notes.md`);
+  const levelNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/level-and-encounter-field-notes.md`);
+  const modelNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/3d-modeling-and-rigging-field-notes.md`);
+  const uxRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/ux-vfx.md`);
+  const leadRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/lead-designer.md`);
+  const techRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/tech-architect.md`);
+  const modelerRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/modeler-3d.md`);
+
+  // Combat math, boss contracts & asymmetric co-op ownership
+  assert.match(gameDesign, /baseMaxHp/, 'game-design anchors scaled damage to immutable baseMaxHp');
+  assert.match(gameDesign, /Rally\s+Join/i, 'game-design codifies asymmetric spatial Rally Join');
+  assert.match(gameDesign, /firstImpactClaims|automatic.*refund/i, 'game-design codifies contested-action impact claims with refunds');
+  assert.match(economy, /trade-?lock/i, 'game-economy-and-loops eliminates campaign external trade-locks');
+
+  // Viewport-relative 1u scaling, per-pane split-screen scoping & shader identity masks
+  assert.match(uiNotes, /--u\b/, 'UI field notes codify viewport-relative 1u / --u design-unit scaling');
+  assert.match(uiNotes, /\.in-battle/, 'UI field notes scope battle HUD states per split-screen pane');
+  assert.match(uiNotes, /menuOwner|P1\s*(?:<->|⇄)\s*P2/, 'UI field notes codify shared pause profile ownership switching');
+  assert.match(combatNotes, /faceProtect/, 'Combat field notes protect face/emblem masks during shader tints');
+  assert.match(modelNotes, /faceProtect/, '3D field notes codify shader appearance identity-mask guardrails');
+
+  // Spatial solvers, leader-follower packs, single-pane RT budget & deterministic hooks
+  assert.match(levelNotes, /flood-?fill/i, 'Level field notes codify grid flood-fill reachability verifiers');
+  assert.match(archPatterns, /onFoeRemoved/, 'Architecture patterns codify unified multi-target slot promotion');
+  assert.match(archPatterns, /\?jump=/, 'Architecture patterns codify non-destructive ?jump=<id> deep-links');
+  assert.match(threejs, /loseContext/, 'Three.js adapter releases pre-flight WebGL2 probe contexts cleanly');
+  assert.match(threejs, /\(pw,\s*ph\)/, 'Three.js adapter sizes split-screen post-FX RTs to single-pane (pw, ph)');
+
+  // 3D procedural foliage, triplanar rocks, Kit landmarks & Meshopt GLB runtime pipeline
+  assert.match(modelNotes, /mod\(cell\s*-\s*uCenter/i, '3D field notes codify toroidal GPU-wrapped grass');
+  assert.match(modelNotes, /grassColor\(\)/, '3D field notes share grassColor() between terrain and grass');
+  assert.match(modelNotes, /crown-ellipsoid\s+normal[\s\S]*mip\s*\*\s*0\.28/i, '3D field notes codify crown-blended leaf-card normals and mip alpha coverage boost');
+  assert.match(modelNotes, /triplanar[\s\S]*Kit`?\s+geometry\s+merger/i, '3D field notes codify plane-sliced triplanar rocks and Kit merging');
+  assert.match(modelNotes, /meshopt[\s\S]*Box3[\s\S]*fitSaddle[\s\S]*aimBone/i, '3D field notes codify Meshopt GLB diet, idle-pose Box3, auto-saddle fitting, and post-mixer aimBone overlays');
+  assert.match(threejs, /mod\(cell\s*-\s*uCenter[\s\S]*grassColor\(\)/i, 'Three.js adapter codifies toroidal GPU grass and shared grassColor()');
+  assert.match(threejs, /mip\s*\*\s*0\.28[\s\S]*customDepthMaterial/i, 'Three.js adapter codifies mip alpha boost, camera dither, and synced customDepthMaterial wind');
+  assert.match(threejs, /addUpdateRange[\s\S]*TerrainLight/i, 'Three.js adapter codifies movement-gated dual-camera Scatter and TerrainLight');
+  assert.match(threejs, /MeshoptDecoder[\s\S]*Box3[\s\S]*aimBone[\s\S]*probeGpu/i, 'Three.js adapter codifies lazy Meshopt streaming, idle-pose Box3, aimBone overlays, and probeGpu()');
+  assert.match(archPatterns, /groundAt\(x,\s*z\)/, 'Architecture patterns codify analytic walkable deck overlays (groundAt)');
+  assert.match(archPatterns, /meshopt[\s\S]*FALLBACK[\s\S]*probeGpu/i, 'Architecture patterns codify lazy Meshopt GLB streaming, FALLBACK clip chains, and probeGpu()');
+
+  // Private Game Studio bench alignment
+  assert.match(uxRole, /--u\b|1u\b/, 'ux-vfx role references viewport-relative 1u / --u scaling');
+  assert.match(leadRole, /baseMaxHp/, 'lead-designer role references baseMaxHp scaling invariance');
+  assert.match(techRole, /\(pw,\s*ph\)|\?jump/, 'tech-architect role references single-pane RT budget / ?jump hooks');
+  assert.match(modelerRole, /core-`?blob`?[\s\S]*triplanar[\s\S]*Kit/i, 'modeler-3d role references core-blob leaf cards, triplanar rocks, and Kit merging');
+  assert.match(modelerRole, /meshopt[\s\S]*Box3[\s\S]*fitSaddle[\s\S]*aimBone/i, 'modeler-3d role references Meshopt GLB diet, idle-pose Box3, fitSaddle, and post-mixer aimBone overlays');
+});
+
+test('gamestudio, game-feel-and-levels, level field notes and all four engine adapters codify Environments-as-Code First as the primary world-building strategy', async () => {
+  const gsSkill = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/SKILL.md`);
+  const factoryModes = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/references/factory-modes.md`);
+  const lexicon = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/references/studio-lexicon.md`);
+  const levelRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/level-designer.md`);
+  const artRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/art-director.md`);
+  const modelerRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/modeler-3d.md`);
+  const techRole = await read(`${GAME_DIRECTOR_DIR}/skills/gamestudio/roles/tech-architect.md`);
+  const feelSkill = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/SKILL.md`);
+  const levelNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/level-and-encounter-field-notes.md`);
+  const modelNotes = await read(`${GAME_DIRECTOR_DIR}/skills/game-feel-and-levels/references/3d-modeling-and-rigging-field-notes.md`);
+  const vsSop = await read(`${GAME_DIRECTOR_DIR}/skills/sop-vertical-slice/SKILL.md`);
+  const threejs = await read(`${GAME_DIRECTOR_DIR}/skills/engine-threejs/SKILL.md`);
+  const godot = await read(`${GAME_DIRECTOR_DIR}/skills/engine-godot/SKILL.md`);
+  const unity = await read(`${GAME_DIRECTOR_DIR}/skills/engine-unity/SKILL.md`);
+  const unreal = await read(`${GAME_DIRECTOR_DIR}/skills/engine-unreal/SKILL.md`);
+
+  // Studio-wide Environments-as-Code First mandate & hero-only external 3D boundary
+  for (const [label, body] of [
+    ['gamestudio/SKILL.md', gsSkill],
+    ['factory-modes.md', factoryModes],
+    ['studio-lexicon.md', lexicon],
+    ['level-designer.md', levelRole],
+    ['art-director.md', artRole],
+    ['modeler-3d.md', modelerRole],
+    ['tech-architect.md', techRole],
+    ['game-feel-and-levels/SKILL.md', feelSkill],
+    ['level-and-encounter-field-notes.md', levelNotes],
+    ['3d-modeling-and-rigging-field-notes.md', modelNotes],
+    ['sop-vertical-slice/SKILL.md', vsSop],
+    ['engine-threejs/SKILL.md', threejs],
+    ['engine-godot/SKILL.md', godot],
+    ['engine-unity/SKILL.md', unity],
+    ['engine-unreal/SKILL.md', unreal],
+  ]) {
+    assert.match(body, /Environments-as-Code/i, `${label} codifies Environments-as-Code strategy`);
+  }
+
+  assert.match(gsSkill, /strictly\s+for\s+rigged\s+hero\s+characters/i, 'gamestudio/SKILL.md locks hero-only external 3D boundary');
+  assert.match(gsSkill, /world\s+uniform\/data-texture\s+bus/i, 'gamestudio/SKILL.md references shared world uniform/data-texture bus');
+  assert.match(feelSkill, /strictly\s+for\s+organic\s+rigged\s+hero\s+characters/i, 'game-feel-and-levels locks hero-only external 3D boundary');
+  assert.match(feelSkill, /texel-snapped\s+directional\s+shadows/i, 'game-feel-and-levels covers texel-snapped directional shadows');
+  assert.match(modelNotes, /Asset\s+Allocation\s+Rule/i, '3D modeling field notes include explicit Asset Allocation Rule');
+
+  // Complete 6-item (#17-#22) Environments-as-Code blueprint in level-and-encounter-field-notes.md
+  assert.match(levelNotes, /22\s+Techniques/i, 'level field notes expanded to 22 techniques');
+  assert.match(levelNotes, /##\s+3\.\s+Environments-as-Code\s+World-Building\s+Strategy/i, 'level field notes add Section 3 Environments-as-Code strategy');
+  assert.match(levelNotes, /Shared\s+World\s+Uniform\s+&\s+Data-Texture\s+Bus/i, 'Technique #17 shared world bus present');
+  assert.match(levelNotes, /Code-Derived\s+Minimaps/i, 'Technique #18 code-derived minimaps present');
+  assert.match(levelNotes, /Spline-Graded\s+Trails\s+&\s+Automatic\s+Bridges/i, 'Technique #19 spline-graded trails & auto-bridges present');
+  assert.match(levelNotes, /Texel-Snapped\s+Shadows\s+&\s+Live\s+IBL/i, 'Technique #20 texel-snapped shadows & live IBL present');
+  assert.match(levelNotes, /Heightfield-Depth\s+Water[\s\S]*mod\(p\s*-\s*cameraPosition,\s*BOX\)/i, 'Technique #21 heightfield-depth water & camera-wrapped 3D weather present');
+  assert.match(levelNotes, /Declarative\s+`Kit`\s+Architecture[\s\S]*strictly\s+for\s+organic\s+rigged\s+characters/i, 'Technique #22 Kit vs. hero rigged GLB boundary present');
+
+  // All 4 engine adapters expose engine-native Environments-as-Code stacks + hero-only external 3D boundaries
+  assert.match(threejs, /PMREMGenerator[\s\S]*round\(pos\s*\/\s*texel\)\s*\*\s*texel[\s\S]*uHeight`-depth\s+`Water`[\s\S]*mod\(p\s*-\s*cameraPosition,\s*BOX\)/i, 'engine-threejs covers PMREM IBL, texel-snapped shadows, uHeight water, and camera-wrapped particles');
+  assert.match(godot, /SurfaceTool[\s\S]*ArrayMesh[\s\S]*MultiMeshInstance3D[\s\S]*ImageTexture[\s\S]*global\s+uniform[\s\S]*GPUParticles3D/i, 'engine-godot covers SurfaceTool/ArrayMesh, MultiMeshInstance3D, ImageTexture, global uniform, and GPUParticles3D');
+  assert.match(godot, /strictly\s+for\s+organic\s+rigged\s+hero\s+characters/i, 'engine-godot locks hero-only .glb boundary');
+  assert.match(unity, /Mesh\.MeshDataArray[\s\S]*Graphics\.RenderMeshInstanced[\s\S]*RGHalf[\s\S]*Shader\.SetGlobal/i, 'engine-unity covers MeshDataArray, RenderMeshInstanced, RGHalf/RGBA32, and Shader.SetGlobal*');
+  assert.match(unity, /strictly\s+for\s+organic\s+rigged\s+hero\s+characters/i, 'engine-unity locks hero-only FBX/GLB boundary');
+  assert.match(unreal, /FDynamicMesh3[\s\S]*UDynamicMeshComponent[\s\S]*PCG[\s\S]*UHierarchicalInstancedStaticMeshComponent[\s\S]*UMaterialParameterCollection/i, 'engine-unreal covers FDynamicMesh3, PCG, HISM, and MPC world bus');
+  assert.match(unreal, /strictly\s+for\s+organic\s+rigged\s+hero\s+characters/i, 'engine-unreal locks hero-only FBX/GLB boundary');
 });

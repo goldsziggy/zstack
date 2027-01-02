@@ -5,7 +5,7 @@ Native GrokBuild plugin and fresh GrokBot skill pack powered exclusively by **zs
 ## What ships inside `grok/`
 
 - **Single coordinator agent:** `agents/game-director.md` (`zstack-gamestudio:game-director`, zero model pin, `mcpInheritance: all`).
-- **26 skills:** 10 core operational skills (`constitution`, `debugging`, `development`, `escalate`, `orchestrate`, `plan`, `review`, `scout`, `skill-builder`, `sops`) + 16 Game Director / Game Studio skills (`game-director`, `gamestudio` with 11 private `roles/*.md` & 2 `references/*.md`, 4 engine adapters, 4 game craft skills with 9 progressive-discovery playbooks, and 6 game SOPs).
+- **26 skills:** 10 core operational skills (`constitution`, `debugging`, `development`, `escalate`, `orchestrate`, `plan`, `review`, `scout`, `skill-builder`, `sops`) + 16 Game Director / Game Studio skills (`game-director`, `gamestudio` with 11 private `roles/*.md` & 2 `references/*.md`, 4 engine adapters, 4 game craft skills with 10 progressive-discovery playbooks, and 6 game SOPs).
 - **4 deterministic GrokBuild daemon workflows (`workflows/*.js`):**
   - `/game-factory` — Autonomous `F1..FN` feature factory (`sop-feature-factory`).
   - `/game-playtest` — Live-loop playtest + 2x crop visual audit + adversarial skeptic + auto-fix (`sop-playtest`).

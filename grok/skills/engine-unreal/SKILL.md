@@ -21,6 +21,13 @@ Put durable systems and tuning contracts in clean C++, respect the binary `.uass
 - **Module dependencies:** Keep `*.Build.cs` `PublicDependencyModuleNames` / `PrivateDependencyModuleNames` minimal and explicit; do not add unused engine modules.
 - **Slate UI 9-slice scaling trap:** `ESlateBrushDrawType::Box` computes 9-slice corner margins from the raw texture's `ActualSize` rather than logical `Brush->ImageSize`, which collapses short buttons and narrow pills into pinched diamond/football shapes. When rendering high-DPI `@2x` sculpted UI sprites at compact widget sizes, render pixel-exact 9-quad UV subregions (or appropriately scaled source slices) and verify with 2x zoomed crops.
 
+## Environments-as-Code first
+
+- **Deterministic C++ world builders (`FDynamicMesh3` / PCG / `HISM`):** Author 80–90% of worlds in versioned, deterministic C++ rather than binary `.umap` prop clutter—generate analytical multi-biome heightfields with erosion, edge-stitched 360-deg backdrop rings + LOD skirts, spline-graded trails + automatic bridges/causeways, procedural foliage, plane-sliced triplanar rocks, and modular material-bucketed `Kit` structures via `FDynamicMesh3` / `UDynamicMeshComponent`, PCG graphs/builders, and `UHierarchicalInstancedStaticMeshComponent` (`HISM`) with analytic walkable deck height overlays, and render the UI minimap texture directly from the same `GetHeight`/`Splat`/`Biome` functions (Article 1, Article 3, Article 4).
+- **Shared `MPC` world bus & WPO GPU shaders:** Bind terrain, toroidal WPO grass, foliage, rocks, water, sky, and landmarks to one shared `UMaterialParameterCollection` (`MPC`) world/weather/time-of-day/biome bus (`WorldTime`, `Wind`, `Wetness`, `Night`, sun/ambient) plus height/splat/biome/terrain-light data textures so lighting, wind gusts, wetness, and biome atmospheres shift cohesively (Article 5).
+- **Procedural sky/IBL, texel-snapped shadows, depth water & camera-wrapped weather:** Drive procedural sky keyframes + periodic skylight/IBL recaptures, snap directional shadow bounds to light-space texel increments (`round(pos / texel) * texel`), build sparse heightfield-depth water (`depth = -height`) with throttled planar reflections, and wrap ambient rain/snow/embers/petals/fireflies in zero-CPU `mod(p - cam, BOX)` Niagara/WPO GPU volumes.
+- **Hero-only external FBX/GLB boundary:** Reserve external Skeletal/Static FBX/GLB imports (e.g., Tripo Studio / Blender) **strictly for organic rigged hero characters, creatures, mounts, and rare focal hero sculptures**—never generic trees, grass, rocks, or repetitive environment clutter.
+
 ## Verification & proof loop (Article 6)
 
 - Check available tooling before running commands:

@@ -1,7 +1,7 @@
 {
   "name": "zstack-gamestudio",
-  "version": "3.0.0",
-  "description": "Autonomous Game Studio software factory powered by zstack skills: 11-Article Constitution, 11 private studio role charters, 9 progressive craft playbooks, 4 engine adapters, 6 game SOPs, deterministic workflows, and post-capture verification hooks (pin-free, auto default).",
+  "version": "3.1.0",
+  "description": "Autonomous Game Studio software factory powered by zstack skills: 11-Article Constitution, 11 private studio role charters, 10 progressive craft playbooks, 4 engine adapters, 6 game SOPs, deterministic workflows, and post-capture verification hooks (pin-free, auto default).",
   "author": {
     "name": "goldsziggy"
   },
